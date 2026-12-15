@@ -20,6 +20,29 @@ try {
 catch (error) {
     //This runs ONLY if something goes wrong in the try block
     console.log("An error occurred: " + error.message);
+    console.log("Error name is : " + error.name);
+    console.log("Error stack trace : " + error.stack);
+}finally {
+    console.log("Loading complete. Closing connection.");
 }
 
 console.log("The program continues here.");
+
+//Custom errors: You can create your own custom error types in JavaScript by extending the built-in Error class. This allows you to create more specific error types that can be used to handle different types of errors in your code. For example, you could create a custom error type for validation errors or database errors.
+function registerStudent(name, age){
+try {
+    if(!name || name.trim() === ""){
+        throw new Error("Name cannot be empty");
+    }
+    if(age < 16 || age > 60){
+        throw new Error("Age must be between 16 and 60. Got: " + age);
+    }
+    console.log("Student registered: " + name + ", Age: " + age);
+} catch (error) {
+    console.log("Registration failed: " + error.message);
+}
+}
+registerStudent("John", 22); //student registered successfully
+registerStudent("", 20); //registration failed: name is required
+registerStudent("Jane", 10 ); //registration failed: age is out of bounds
+registerStudent("Bob", 70 ); //registration failed: age is out of bounds
